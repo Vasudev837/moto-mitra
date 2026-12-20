@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTO MITRA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:white;font-family:Arial,sans-serif}
+header{background:#172733;padding:25px 18px;text-align:center;border-bottom:3px solid #ff9800}
+header h1{color:#ff9800;margin:0;font-size:30px}
+header p{margin-bottom:0;color:#ddd}
+.container{padding:18px;max-width:550px;margin:auto}
+.card{background:#1c2b36;padding:18px;border-radius:14px;margin-bottom:16px}
+h2{color:#ffad33;margin-top:0}
+input,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;background:#ff9800;color:#111;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:10px}
+button:active{opacity:.8}
+.info{color:#ccc;line-height:1.6}
+#message{color:#7ee787;margin-top:12px}
+footer{text-align:center;color:#aaa;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏍️ MOTO MITRA</h1>
+<p>Ride Together. Stay Connected.</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>👋 Welcome Rider!</h2>
+<p class="info">तुमच्या मित्रांसोबत राइड करा आणि एकत्र प्रवासाचा आनंद घ्या.</p>
+<input id="name" placeholder="तुमचे नाव लिहा">
+<button onclick="welcome()">Get Started</button>
+<p id="welcomeMsg"></p>
+</div>
+
+<div class="card">
+<h2>🏍️ Create New Ride</h2>
+<input id="rideName" placeholder="Ride चे नाव">
+<input id="destination" placeholder="Destination">
+<input id="date" type="date">
+<button onclick="createRide()">Create Ride</button>
+</div>
+
+<div class="card">
+<h2>🤝 Join Ride</h2>
+<input id="joinCode" placeholder="Ride Code टाका">
+<button onclick="joinRide()">Join Ride</button>
+<p id="joinMsg"></p>
+</div>
+
+<div class="card">
+<h2>📍 Ride Details</h2>
+<div id="rideDetails" class="info">
+अजून कोणतीही Ride तयार केलेली नाही.
+</div>
+</div>
+
+<div class="card">
+<h2>👥 Members</h2>
+<p class="info">एका Ride मध्ये जास्तीत जास्त 10 सदस्य.</p>
+<div id="members" class="info">अजून सदस्य नाहीत.</div>
+</div>
+
+<div class="card">
+<h2>🛡️ Safety First</h2>
+<p class="info">
+• हेल्मेट वापरा.<br>
+• ट्रॅफिक नियम पाळा.<br>
+• सुरक्षित अंतर ठेवा.<br>
+• प्रवासापूर्वी बाइक तपासा.
+</p>
+</div>
+
+</div>
+
+<footer>MOTO MITRA © 2026</footer>
+
+<script>
+let currentRide = null;
+let memberList = [];
+
+function welcome(){
+let name=document.getElementById("name").value.trim();
+if(!name){alert("तुमचे नाव लिहा");return;}
+document.getElementById("welcomeMsg").innerText="Welcome "+name+"!";
+}
+
+function createRide(){
+let title=document.getElementById("rideName").value.trim();
+let destination=document.getElementById("destination").value.trim();
+let date=document.getElementById("date").value;
+
+if(!title || !destination || !date){
+alert("सर्व माहिती भरा");
+return;
+}
+
+currentRide={
+title:title,
+destination:destination,
+date:date,
+code:"MM"+Math.floor(1000+Math.random()*9000)
+};
+
+memberList=[];
+document.getElementById("rideDetails").innerHTML=
+"Ride: "+title+"<br>Destination: "+destination+
+"<br>Date: "+date+"<br>Ride Code: "+currentRide.code;
+
+document.getElementById("joinMsg").innerText=
+"तुमचा Ride Code: "+currentRide.code;
+
+document.getElementById("members").innerText="Admin: "+(document.getElementById("name").value||"Admin");
+memberList.push(document.getElementById("name").value||"Admin");
+}
+
+function joinRide(){
+let code=document.getElementById("joinCode").value.trim();
+if(!currentRide || code!==currentRide.code){
+document.getElementById("joinMsg").innerText="Invalid Ride Code!";
+return;
+}
+let name=document.getElementById("name").value.trim();
+if(!name){alert("आधी तुमचे नाव लिहा");return;}
+if(memberList.length>=10){alert("Maximum 10 members allowed");return;}
+if(memberList.includes(name)){alert("तुम्ही आधीच Join केले आहे.");return;}
+
+memberList.push(name);
+document.getElementById("members").innerText=memberList.join(", ");
+document.getElementById("joinMsg").innerText="Ride Joined Successfully!";
+}
+</script>
+
+</body>
+</html>
